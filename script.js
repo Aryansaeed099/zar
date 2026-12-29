@@ -5,6 +5,14 @@
   const setHTML = (s, h) => { const el = $(s); if (el) el.innerHTML = h; };
 
   /* ---------- Services ---------- */
+  const svcImgs = [
+    'img/E-Commerce Growth Solutions Banner.png',
+    'img/Global Business Formation Solutions.png',
+    'img/Tax & Compliance in Dubai.png',
+    'img/Product Research Marketplace Banner.png',
+    'img/Listing & PPC Growth Dashboard.png',
+    'img/Approvals and Ungating Business Banner.png',
+  ];
   const svc = [
     ['🛒', 'E-Commerce Solutions', 'Amazon, Noon, Trendyol and Shopify account setup, management, optimization and growth support.'],
     ['🏢', 'Business Formation', 'Launch your business with USA LLC, UK LTD, UAE and Canada company formation solutions.'],
@@ -15,7 +23,7 @@
   ];
   setHTML('#svc', svc.map((s, i) => col('col-md-6 col-lg-4',
     `<div class="card-bw tilt p-4">
-      <div class="img">${im('img/s' + (i + 1) + '.jpg', s[1])}</div>
+      <div class="img">${im(encodeURI(svcImgs[i]), s[1])}</div>
       <div class="ic">${s[0]}</div>
       <h3 class="h5">${s[1]}</h3>
       <p>${s[2]}</p>
@@ -24,9 +32,9 @@
 
   /* ---------- States ---------- */
   const st = [
-    ['Montana', '$149', '#0f6b4f,#159a73'], ['Kentucky', '$149', '#c8962e,#0a3a2c'], ['Colorado', '$149', '#e9c46a,#c8962e'],
-    ['New Mexico', '$149', '#c8962e,#0f6b4f'], ['Wyoming', '$199', '#159a73,#c8962e'], ['New York', '$395', '#0e1f1a,#0f6b4f'],
-    ['Maryland', '$195', '#1d3557,#457b9d'], ['Florida', '$209', '#0d5c63,#2a9d8f'], ['Texas', '$399', '#3b0d4a,#9b2c7c'],
+    ['Montana', '$169', '#0f6b4f,#159a73'], ['Kentucky', '$169', '#c8962e,#0a3a2c'], ['Colorado', '$169', '#e9c46a,#c8962e'],
+    ['New Mexico', '$169', '#c8962e,#0f6b4f'], ['Wyoming', '$219', '#159a73,#c8962e'], ['New York', '$415', '#0e1f1a,#0f6b4f'],
+    ['Maryland', '$215', '#1d3557,#457b9d'], ['Florida', '$229', '#0d5c63,#2a9d8f'], ['Texas', '$419', '#3b0d4a,#9b2c7c'],
   ];
   setHTML('#states', st.map((s) => {
     const slug = s[0].toLowerCase().replace(/ /g, '-');
@@ -43,14 +51,19 @@
 
   /* ---------- Formation forms ---------- */
   const formIds = ['form-llc', 'form-uk-ltd', 'form-canada-inc'];
+  const formImgs = [
+    'img/American LLC Formation Desk Scene.png',
+    'img/UK LTD Formation Banner.png',
+    'img/Canadian Inc. Registration Banner.png',
+  ];
   const fm = [
     ['US · USA LLC', 'LLC Formation', 'Formation support with package inclusions, documents, delivery estimates and payment terms.', ['Formation and state filing support', 'EIN support', 'BOI filing listed as a free service'], 'View LLC Details'],
-    ['GB · UNITED KINGDOM · LTD', 'UK LTD Formation <span style="color:#0f6b4f">£189</span>', 'Company formation support including ID verification, registered office address, AUTH Code & UTR.', ['ID verification', 'Company formation', 'Annual renewal assistance'], 'View LTD Details'],
+    ['GB · UNITED KINGDOM · LTD', 'UK LTD Formation <span style="color:#0f6b4f">£209</span>', 'Company formation support including ID verification, registered office address, AUTH Code & UTR.', ['ID verification', 'Company formation', 'Annual renewal assistance'], 'View LTD Details'],
     ['CA · CANADA · INC.', 'Canadian Inc.', 'Prepare the basic information needed for a Canadian Inc. enquiry.', ['Passport or National ID', 'Residential address in English', 'Business purpose'], 'View Canadian Inc. Details'],
   ];
   setHTML('#forms', fm.map((f, i) => col('col-md-6 col-lg-4',
     `<div class="card-bw tilt p-4 d-flex flex-column">
-      <div class="img">${im('img/' + formIds[i] + '.jpg', f[0])}</div>
+      <div class="img">${im(encodeURI(formImgs[i]), f[0])}</div>
       <span class="pill align-self-start">${f[0]}</span>
       <h3 class="h4 mt-3">${f[1]}</h3>
       <p>${f[2]}</p>
@@ -99,49 +112,7 @@
       </div>`);
   }).join(''));
 
-  /* ---------- Portfolio ---------- */
-  const pf = [
-    { title: 'Amazon Sales Portfolio 01', badge: 'AMAZON SALES', img: 'img/amazon-sales-aed-1.webp' },
-    { title: 'Amazon Sales Portfolio 02', badge: 'AMAZON SALES', img: 'img/amazon-sales-aed-2.webp' },
-    { title: 'Amazon Sales Portfolio 03', badge: 'AMAZON SALES', img: 'img/amazon-sales-sar.webp' },
-    { title: 'Petzoo — Store Snapshot', badge: 'NOON', img: 'img/noon-store-petzoo.webp' },
-    { title: 'Sabora Glow — Store Snapshot', badge: 'NOON', img: 'img/noon-store-sabora-glow.webp' },
-    { title: 'ARC SHINE — Store Snapshot', badge: 'NOON', img: 'img/noon-store-arc-shine.webp' },
-    { title: 'SouqArabia — Seller Dashboard', badge: 'NOON', img: 'img/noon-store-souqarabia-dashboard.webp' },
-    { title: 'Business Seller Dashboard', badge: 'NOON', img: 'img/noon-business-seller-dashboard.webp' },
-    { title: 'Overview Analytics', badge: 'NOON', img: 'img/noon-overview-analytics.webp' },
-    { title: 'Partners Catalog', badge: 'NOON', img: 'img/noon-partners-catalog.webp' },
-    { title: 'Vantage Sales Performance', badge: 'NOON', img: 'img/noon-vantage-sales-performance.webp' },
-  ];
-  setHTML('#pf', pf.map((p, i) => col('col-md-6 col-lg-4',
-    `<div class="card-bw tilt p-4" role="button" tabindex="0" data-zoom="${i}">
-      <div class="img">${im(p.img, p.title)}</div>
-      <span class="eyebrow">${p.badge}</span>
-      <h3 class="h6 mt-2">${p.title}</h3>
-      <p>Original screenshot supplied by the business. Click to zoom.</p>
-    </div>`)).join(''));
-
-  function zoom(index) {
-    const item = pf[index];
-    if (!item) return;
-    setHTML('#zb',
-      `<h3 class="text-white mb-3">${item.title}</h3>
-       <img class="img-fluid rounded" src="${item.img}" alt="${item.title}"
-            onerror="this.outerHTML='<p class=text-white-50>Add ${item.img}</p>'">`);
-    const zm = $('#zm');
-    if (zm && window.bootstrap) window.bootstrap.Modal.getOrCreateInstance(zm).show();
-  }
-  const pfEl = $('#pf');
-  if (pfEl) {
-    pfEl.addEventListener('click', (e) => { const c = e.target.closest('[data-zoom]'); if (c) zoom(Number(c.dataset.zoom)); });
-    pfEl.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      const c = e.target.closest('[data-zoom]'); if (!c) return;
-      e.preventDefault(); zoom(Number(c.dataset.zoom));
-    });
-  }
-
-  { const p = $('#pf'); if (p) p.innerHTML += p.innerHTML; } /* duplicate for seamless marquee */
+ 
   /* ---------- Ratings ---------- */
   const rt = [['Petzoo', 38, 2.9], ['Sabora Glow', 33, 3.4], ['ARC SHINE', 0, 4.9], ['SouqArabia', 79, 4.4]];
   setHTML('#rt', rt.map((r) =>
@@ -182,7 +153,16 @@
   const add = (id, g, t, o = {}) => { D[id] = { id, g, t, ...o }; };
   const NOTE = 'Final pricing, scope and requirements are confirmed by our team before you proceed.';
 
-  svc.forEach((s, i) => add('service-' + (i + 1), 'Services', s[1], { desc: s[2], img: 'img/s' + (i + 1) + '.jpg', list: ['Scope and requirements explained before you proceed', 'Support by WhatsApp, call or email'] }));
+  const pkgImgs = {
+    'pkg-1': encodeURI('img/US–KSA Business Package Promotion.png'),
+    'pkg-2': encodeURI('img/UAE Business Setup Package Banner.png'),
+  };
+
+  svc.forEach((s, i) => add('service-' + (i + 1), 'Services', s[1], {
+    desc: s[2],
+    img: encodeURI(svcImgs[i]),
+    list: ['Scope and requirements explained before you proceed', 'Support by WhatsApp, call or email'],
+  }));
   st.forEach((s) => add('state-' + s[0].toLowerCase().replace(/ /g, '-'), 'USA LLC Formation', s[0] + ' LLC Formation', {
     price: s[1], img: `img/${s[0]}.avif`,
     desc: 'USA LLC formation option in ' + s[0] + '. Final pricing and requirements can vary based on the selected service scope.',
@@ -190,19 +170,19 @@
   }));
 
   const PK = [
-    ['pkg-1', 'LIMITED TIME', 'US/SA Montana LLC + KSA VAT', ['USA business formation package', 'KSA VAT support'], '$449',
+    ['pkg-1', 'LIMITED TIME', 'US/SA Montana LLC + KSA VAT', ['USA business formation package', 'KSA VAT support'], '$469',
       ['Registered address for 1 year', 'Mail forwarding service', 'Registered agent fee for 1 year', 'LLC formation with state fee', 'Articles of Organization', 'EIN + BOI filing', 'Business tax updates', 'Complete portal access', 'Lifetime customer support', 'Service charges included']],
-    ['pkg-2', 'BUSINESS SETUP', 'UAE Business Setup', ['Complete UAE setup support'], '$399',
+    ['pkg-2', 'BUSINESS SETUP', 'UAE Business Setup', ['Complete UAE setup support'], '$419',
       ['UAE business setup assistance', 'Trade license process support', 'Business documentation guidance', 'Company formation assistance', 'VAT support', 'E-commerce business guidance', 'Marketplace setup support', 'Professional customer support']],
   ];
-  PK.forEach((p) => add(p[0], 'Packages', p[2], { price: p[4], desc: p[3].join(' • '), list: p[5] }));
+  PK.forEach((p) => add(p[0], 'Packages', p[2], { price: p[4], img: pkgImgs[p[0]], desc: p[3].join(' • '), list: p[5] }));
   add('setup-existing', 'Packages', 'Setup services for existing LLC / LTD', {
     price: 'from $249',
     desc: 'Already have an LLC or LTD? Selected setup services are available from $249. Final scope depends on the services required.',
     list: ['Marketplace and e-commerce setup guidance', 'Business documentation support', 'Compliance and tax guidance'],
   });
-  fm.forEach((f, i) => add(formIds[i], 'Company Formation', f[1].replace(/<[^>]+>/g, '').replace(/ £189/, ''), {
-    price: i === 1 ? '£189' : '', img: 'img/' + formIds[i] + '.jpg', desc: f[2], list: f[3],
+  fm.forEach((f, i) => add(formIds[i], 'Company Formation', f[1].replace(/<[^>]+>/g, '').replace(/ £209/, ''), {
+    price: i === 1 ? '£209' : '', img: encodeURI(formImgs[i]), desc: f[2], list: f[3],
   }));
   ['uae:UAE', 'ksa:KSA'].forEach((x) => {
     const [k, n] = x.split(':');
@@ -231,7 +211,7 @@
   /* ---------- Packages rendering ---------- */
   setHTML('#pk', PK.map((p, i) => col('col-lg-6',
     `<div class="card-bw tilt p-4 h-100 ${i ? '' : 'gold'}">
-      <div class="img tall">${im('img/' + p[0] + '.jpg', p[2])}</div>
+      <div class="img tall">${im(pkgImgs[p[0]] || ('img/' + p[0] + '.jpg'), p[2])}</div>
       <span class="pill">${p[1]}</span>
       <h3 class="mt-3">${p[2]}</h3>
       ${p[3].map((x) => `<p class="mb-1">${x}</p>`).join('')}
